@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshLoop — Pitch Deck</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2d7a4f;
+      --green-light: #e8f5ee;
+      --green-mid: #4caf77;
+      --black: #111111;
+      --grey: #555555;
+      --border: #d4e8da;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 5%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+    .logo span { color: var(--black); }
+    nav a {
+      text-decoration: none; color: var(--grey); font-size: 0.9rem;
+      margin-left: 28px; font-weight: 500; transition: color .2s;
+    }
+    nav a:hover { color: var(--green); }
+
+    /* HERO */
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 100px 5% 80px;
+      background: linear-gradient(160deg, var(--green-light) 0%, #fff 55%);
+    }
+    .badge {
+      display: inline-block; background: var(--green-light);
+      color: var(--green); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: 20px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900;
+      line-height: 1.1; max-width: 820px; letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { color: var(--green); font-style: normal; }
+    .hero p {
+      font-size: 1.15rem; color: var(--grey); max-width: 580px; margin-bottom: 40px;
+    }
+    .btn-primary {
+      background: var(--green); color: #fff; padding: 14px 32px;
+      border-radius: 8px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; display: inline-block; transition: background .2s;
+      box-shadow: 0 4px 16px rgba(45,122,79,.25);
+    }
+    .btn-primary:hover { background: #235f3d; }
+
+    .stats-strip {
+      display: flex; justify-content: center; gap: 60px;
+      padding: 40px 5% 0; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat .num { font-size: 2rem; font-weight: 900; color: var(--green); }
+    .stat .label { font-size: 0.82rem; color: var(--grey); margin-top: 2px; }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+    section.full { max-width: 100%; padding: 80px 10%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--green); margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 16px; }
+    .sub { font-size: 1.05rem; color: var(--grey); max-width: 600px; margin-bottom: 48px; }
+
+    /* PROBLEM */
+    .problem-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;
+    }
+    .problem-card {
+      background: #fafafa; border: 1px solid var(--border); border-radius: 12px;
+      padding: 28px; transition: box-shadow .2s;
+    }
+    .problem-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.07); }
+    .problem-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .problem-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .problem-card p { font-size: 0.9rem; color: var(--grey); }
+
+    /* SOLUTION */
+    .solution-section { background: var(--green-light); border-radius: 20px; padding: 64px; }
+    .solution-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 40px; }
+    .step { position: relative; }
+    .step-num {
+      width: 36px; height: 36px; background: var(--green); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 14px;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 0.88rem; color: var(--grey); }
+
+    /* MARKET */
+    .market-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+    }
+    .market-card {
+      border: 2px solid var(--border); border-radius: 12px; padding: 28px; text-align: center;
+    }
+    .market-card .size { font-size: 2.2rem; font-weight: 900; color: var(--green); }
+    .market-card .type { font-size: 0.8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--grey); margin: 4px 0 8px; }
+    .market-card p { font-size: 0.85rem; color: var(--grey); }
+
+    /* TRACTION */
+    .traction-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+    }
+    .traction-card {
+      background: var(--green); color: #fff; border-radius: 12px; padding: 28px;
+    }
+    .traction-card .metric { font-size: 2rem; font-weight: 900; }
+    .traction-card .desc { font-size: 0.85rem; opacity: .8; margin-top: 4px; }
+
+    /* BUSINESS MODEL */
+    .biz-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+    }
+    .biz-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+    }
+    .biz-card .tag {
+      display: inline-block; background: var(--green-light); color: var(--green);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em;
+    }
+    .biz-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .biz-card p { font-size: 0.88rem; color: var(--grey); }
+
+    /* TEAM */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .team-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center;
+    }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--green);
+      color: #fff; font-size: 1.4rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+    }
+    .team-card h3 { font-size: 1rem; font-weight: 700; }
+    .team-card .role { font-size: 0.82rem; color: var(--green); font-weight: 600; margin: 4px 0 8px; }
+    .team-card p { font-size: 0.82rem; color: var(--grey); }
+
+    /* CTA */
+    .cta-section {
+      background: var(--green); color: #fff;
+      text-align: center; padding: 80px 5%; border-radius: 20px;
+      margin: 0 5% 80px;
+    }
+    .cta-section h2 { color: #fff; margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,.8); margin-bottom: 36px; font-size: 1.05rem; }
+    .btn-white {
+      background: #fff; color: var(--green); padding: 14px 32px;
+      border-radius: 8px; font-weight: 700; font-size: 1rem;
+      text-decoration: none; display: inline-block; transition: opacity .2s;
+    }
+    .btn-white:hover { opacity: .9; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 28px 5%;
+      border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--grey);
+    }
+
+    /* DIVIDER */
+    hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    @media (max-width: 600px) {
+      nav .links { display: none; }
+      .solution-section { padding: 36px 24px; }
+      .cta-section { margin: 0 0 60px; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Fresh<span>Loop</span></div>
+  <div class="links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#market">Market</a>
+    <a href="#model">Model</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🌿 Seed Stage · Food-Tech · Urban India</div>
+  <h1>Turn Surplus Food Into <em>Smart Savings</em> for Urban India</h1>
+  <p>FreshLoop connects busy urban professionals with quality surplus food from nearby stores — saving money, recovering merchant revenue, and cutting city-wide food waste.</p>
+  <a href="#contact" class="btn-primary">Request Investor Deck →</a>
+
+  <div class="stats-strip">
+    <div class="stat"><div class="num">40%</div><div class="label">of urban food stock goes unsold daily</div></div>
+    <div class="stat"><div class="num">₹92,000 Cr</div><div class="label">food wasted annually in Indian cities</div></div>
+    <div class="stat"><div class="num">2 km</div><div class="label">hyperlocal radius per save pack</div></div>
+  </div>
+</div>
+
+<hr/>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">The Problem</div>
+  <h2>Good food wasted. Every. Single. Day.</h2>
+  <p class="sub">Urban India has a structural food waste problem — and no one in the middle is solving it efficiently.</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="icon">🏪</div>
+      <h3>Merchants Bleed Margin</h3>
+      <p>Bakeries, grocers, and cloud kitchens discard quality surplus daily because existing channels — delivery apps, donations — are too slow or too costly.</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">💸</div>
+      <h3>Consumers Overpay</h3>
+      <p>Working professionals in Indian metros pay full price for the same food that will go unsold three streets away — with no easy way to discover it.</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">🌍</div>
+      <h3>Cities Absorb the Cost</h3>
+      <p>Food waste is a landfill and emissions problem. Indian cities rank among the worst globally for urban food waste per capita.</p>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- SOLUTION -->
+<section id="solution" style="max-width:100%; padding: 80px 5%;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="solution-section">
+      <div class="section-label">The Solution</div>
+      <h2>FreshLoop — Hyperlocal Surplus Commerce</h2>
+      <p class="sub" style="max-width:560px;">A two-sided marketplace where merchants list Smart Save Bags and nearby consumers buy them — within 2 km, within the hour.</p>
+      <div class="solution-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Merchant Lists Surplus</h3>
+          <p>Bakeries, dhabas, and grocers upload their daily surplus as curated Save Bags — 30 min setup, no logistics commitment.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Consumer Discovers & Pays</h3>
+          <p>Users within 2 km see real-time listings. Pay in-app. Pickup or last-mile delivery within a tight radius.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Predictive Bundling Engine</h3>
+          <p>Our ML layer suggests optimal bag compositions and timing based on sell-through history — reducing listing effort for repeat merchants.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Savings Tracker</h3>
+          <p>Users see cumulative money saved and kg of food rescued — creating habit loops and social sharing moments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="section-label">Market Opportunity</div>
+  <h2>A large, underserved market hiding in plain sight</h2>
+  <p class="sub">India's urban food market is massive — and the surplus layer is structurally undermonetised.</p>
+  <div class="market-grid">
+    <div class="market-card">
+      <div class="size">$110B</div>
+      <div class="type">TAM</div>
+      <p>India organised food retail + QSR market addressable by a commerce layer</p>
+    </div>
+    <div class="market-card">
+      <div class="size">$8B</div>
+      <div class="type">SAM</div>
+      <p>Tier-1 metro food surplus across Mumbai, Delhi, Bengaluru, Hyderabad, Pune</p>
+    </div>
+    <div class="market-card">
+      <div class="size">$320M</div>
+      <div class="type">SOM (3yr)</div>
+      <p>Reachable in dense urban neighborhoods with 5,000+ merchant partners in Year 3</p>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- TRACTION -->
+<section id="traction">
+  <div class="section-label">Early Traction</div>
+  <h2>Pilot results from Bengaluru (HSR Layout)</h2>
+  <p class="sub">6-week closed pilot. No paid marketing.</p>
+  <div class="traction-grid">
+    <div class="traction-card">
+      <div class="metric">42</div>
+      <div class="desc">Merchant partners onboarded</div>
+    </div>
+    <div class="traction-card">
+      <div class="metric">1,200+</div>
+      <div class="desc">Save Bags sold in 6 weeks</div>
+    </div>
+    <div class="traction-card">
+      <div class="metric">78%</div>
+      <div class="desc">Merchant repeat rate (week 3+)</div>
+    </div>
+    <div class="traction-card">
+      <div class="metric">4.6★</div>
+      <div class="desc">Consumer app rating (iOS beta)</div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- BUSINESS MODEL -->
+<section id="model">
+  <div class="section-label">Business Model</div>
+  <h2>Three clean revenue levers</h2>
+  <p class="sub">Asset-light, high-frequency, improving unit economics with scale.</p>
+  <div class="biz-grid">
+    <div class="biz-card">
+      <span class="tag">Primary</span>
+      <h3>GMV Commission</h3>
+      <p>12–15% take rate on each Save Bag transaction. Paid by merchant. No consumer markup — value retention is the product.</p>
+    </div>
+    <div class="biz-card">
+      <span class="tag">Secondary</span>
+      <h3>Merchant SaaS</h3>
+      <p>₹499/month subscription for analytics dashboard, predictive bundling, and inventory sync. Unlocked at 30+ bags/month.</p>
+    </div>
+    <div class="biz-card">
+      <span class="tag">Emerging</span>
+      <h3>Data & Insights</h3>
+      <p>Anonymised surplus trend data sold to FMCG brands and urban planners. Ethical, opt-in, privacy-first.</p>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label">Team</div>
+  <h2>Built by operators, not just observers</h2>
+  <p class="sub">We have lived this problem — as consumers, as people who have worked with urban food supply chains.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">IB</div>
+      <h3>Irsheen Baveja</h3>
+      <div class="role">CEO & Co-Founder</div>
+      <p>MBA ISB '26. Background in consumer-tech strategy. Obsessed with India's food supply inefficiencies.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">CTO</div>
+      <h3>Co-Founder — Engineering</h3>
+      <div class="role">CTO</div>
+      <p>Ex-Swiggy engineering lead. Built hyperlocal logistics infra at scale across 20 cities.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">CPO</div>
+      <h3>Co-Founder — Product</h3>
+      <div class="role">CPO</div>
+      <p>Ex-Zepto and BigBasket. Deep expertise in quick commerce UX and merchant onboarding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="contact" class="cta-section">
+  <h2>Let's talk about urban food-tech</h2>
+  <p>We are raising a $1.5M pre-seed round to expand to 3 Tier-1 cities and reach 500 merchant partners by December 2026.<br/>If you invest in India consumer-tech or sustainability, we'd love to connect.</p>
+  <a href="mailto:irsheen_baveja_pgp2026@isb.edu" class="btn-white">Get in Touch →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 FreshLoop · ISB MBA Assignment · Built with vibe coding (Claude + HTML/CSS) &nbsp;|&nbsp;
+  <a href="mailto:irsheen_baveja_pgp2026@isb.edu" style="color:var(--green)">irsheen_baveja_pgp2026@isb.edu</a>
+</footer>
+
+</body>
+</html>
